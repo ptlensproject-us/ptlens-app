@@ -62,7 +62,10 @@ export function RegisterPage() {
     setServerError(null);
     try {
       await registerAccount(values);
-      showToast("Account created. Please verify your email address.", "success");
+      showToast(
+        "Your account has been created successfully. Please verify your email to continue.",
+        "success"
+      );
       navigate("/verify-email", { replace: true });
     } catch (err) {
       setServerError(extractApiErrorMessage(err));
@@ -71,11 +74,11 @@ export function RegisterPage() {
   }
 
   return (
-    <AuthLayout>
-      <div className="mb-4">
-        <h2 style={{ fontSize: 24, marginBottom: 6 }}>Create account</h2>
+    <AuthLayout maxWidth={468}>
+      <div className="mb-4 text-center">
+        <h2 style={{ fontSize: 24, fontWeight: 600, marginBottom: 6 }}>Create your account</h2>
         <p style={{ fontSize: 14, color: "var(--pt-text-secondary)", marginBottom: 0 }}>
-          Public registration creates a candidate account. Privileged roles are assigned only by administrators.
+          Join PTLens and begin your assessment journey.
         </p>
       </div>
 

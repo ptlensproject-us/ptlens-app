@@ -1,0 +1,36 @@
+from django.urls import path
+from .views import (
+    EditorDashboardSummaryView,
+    QuestionApproveView,
+    QuestionAssetUploadView,
+    QuestionDetailView,
+    QuestionDuplicateView,
+    QuestionExportView,
+    QuestionImportCommitView,
+    QuestionImportHistoryView,
+    QuestionImportPreviewView,
+    QuestionImportTemplateView,
+    QuestionListCreateView,
+    QuestionRejectView,
+    QuestionRetireView,
+    QuestionSubmitReviewView,
+    QuestionVersionListView,
+)
+
+urlpatterns = [
+    path("", QuestionListCreateView.as_view(), name="questions-list-create"),
+    path("editor-dashboard/", EditorDashboardSummaryView.as_view(), name="questions-editor-dashboard"),
+    path("import-template/", QuestionImportTemplateView.as_view(), name="questions-import-template"),
+    path("import/preview/", QuestionImportPreviewView.as_view(), name="questions-import-preview"),
+    path("import/commit/", QuestionImportCommitView.as_view(), name="questions-import-commit"),
+    path("import-history/", QuestionImportHistoryView.as_view(), name="questions-import-history"),
+    path("export/", QuestionExportView.as_view(), name="questions-export"),
+    path("<uuid:question_id>/", QuestionDetailView.as_view(), name="question-detail"),
+    path("<uuid:question_id>/duplicate/", QuestionDuplicateView.as_view(), name="question-duplicate"),
+    path("<uuid:question_id>/versions/", QuestionVersionListView.as_view(), name="question-versions"),
+    path("<uuid:question_id>/submit-review/", QuestionSubmitReviewView.as_view(), name="question-submit-review"),
+    path("<uuid:question_id>/approve/", QuestionApproveView.as_view(), name="question-approve"),
+    path("<uuid:question_id>/reject/", QuestionRejectView.as_view(), name="question-reject"),
+    path("<uuid:question_id>/retire/", QuestionRetireView.as_view(), name="question-retire"),
+    path("<uuid:question_id>/assets/", QuestionAssetUploadView.as_view(), name="question-asset-upload"),
+]

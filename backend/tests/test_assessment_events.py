@@ -32,12 +32,14 @@ class TestAssessmentEventsPoC:
         question_id = str(uuid.uuid4())
 
         scenarios = [
-            (1, "QUESTION_VIEWED", {"duration_ms": 0}),
-            (2, "ANSWER_SELECTED", {"selected_option": "B"}),
-            (3, "ANSWER_CHANGED", {"previous_option": "B", "selected_option": "D"}),
-            (4, "QUESTION_FLAGGED", {"flag_reason": "review_later"}),
-            (5, "QUESTION_UNFLAGGED", {"flag_cleared": True}),
-            (6, "QUESTION_REVISITED", {"visit_index": 2, "selected_option": "D"}),
+            (1, "ATTEMPT_CREATED", {"source": "poc_script"}),
+            (2, "QUESTION_VIEWED", {"duration_ms": 0}),
+            (3, "ANSWER_SELECTED", {"selected_option": "B"}),
+            (4, "ANSWER_CHANGED", {"previous_option": "B", "selected_option": "D"}),
+            (5, "QUESTION_FLAGGED", {"flag_reason": "review_later"}),
+            (6, "QUESTION_UNFLAGGED", {"flag_cleared": True}),
+            (7, "QUESTION_NAVIGATED", {"from_question": "Q1", "to_question": "Q2"}),
+            (8, "QUESTION_REVISITED", {"visit_index": 2, "selected_option": "D"}),
         ]
 
         for seq, event_type, payload in scenarios:
@@ -63,10 +65,10 @@ class TestAssessmentEventsPoC:
         )
         assert list_resp.status_code == 200
         results = list_resp.data["results"]
-        assert len(results) == 6
-        assert [r["sequence_number"] for r in results] == [1, 2, 3, 4, 5, 6]
+        assert len(results) == 8
+        assert [r["sequence_number"] for r in results] == [1, 2, 3, 4, 5, 6, 7, 8]
         assert [r["event_type"] for r in results] == [s[1] for s in scenarios]
-        assert results[2]["payload"] == {"previous_option": "B", "selected_option": "D"}
+        assert results[3]["payload"] == {"previous_option": "B", "selected_option": "D"}
 
     def test_duplicate_client_event_id_rejected_with_409(self, make_user, auth_client):
         candidate = make_user("idemp@ptlens.test", role_code=ROLE_CANDIDATE)
@@ -147,3 +149,33 @@ class TestAssessmentEventsPoC:
             event.save()
         with pytest.raises(PermissionDenied):
             event.delete()
+
+    def test_server_generated_sequence_number(self, make_user, auth_client):
+        candidate = make_user("seq@ptlens.test", role_code=ROLE_CANDIDATE)
+        client = auth_client(candidate)
+        attempt_id = str(uuid.uuid4())
+
+        r1 = client.post(
+            reverse("assessment-events-list-create"),
+            {
+                "client_event_id": "auto-seq-1",
+                "event_type": "ATTEMPT_CREATED",
+                "attempt_id": attempt_id,
+                "client_timestamp": "2026-12-21T10:00:00Z",
+                "payload": {},
+            },
+            format="json",
+        )
+        r2 = client.post(
+            reverse("assessment-events-list-create"),
+            {
+                "client_event_id": "auto-seq-2",
+                "event_type": "QUESTION_NAVIGATED",
+                "attempt_id": attempt_id,
+                "client_timestamp": "2026-12-21T10:00:02Z",
+                "payload": {"to_position": 1},
+            },
+            format="json",
+        )
+        assert r1.status_code == 201 and r1.data["sequence_number"] == 1
+        assert r2.status_code == 201 and r2.data["sequence_number"] == 2

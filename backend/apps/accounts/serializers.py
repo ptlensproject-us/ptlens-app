@@ -43,6 +43,7 @@ class CurrentUserSerializer(serializers.ModelSerializer):
     profile = UserProfileSerializer(read_only=True)
     candidate_profile = CandidateProfileSummarySerializer(read_only=True)
     roles = serializers.SerializerMethodField()
+    primary_role = serializers.SerializerMethodField()
     permissions = serializers.SerializerMethodField()
 
     class Meta:
@@ -60,12 +61,20 @@ class CurrentUserSerializer(serializers.ModelSerializer):
             "profile",
             "candidate_profile",
             "roles",
+            "primary_role",
             "permissions",
         ]
         read_only_fields = fields
 
     def get_roles(self, obj) -> list[str]:
         return obj.role_codes
+
+    def get_primary_role(self, obj) -> str | None:
+        codes = obj.role_codes
+        for priority in ("ADMINISTRATOR", "CONTENT_EDITOR", "REVIEWER", "SUPPORT", "CANDIDATE"):
+            if priority in codes:
+                return priority
+        return None
 
     def get_permissions(self, obj) -> list[str]:
         return obj.permission_codes

@@ -117,7 +117,19 @@ class AssessmentEventListCreateView(APIView):
             )
 
         try:
-            event = serializer.save(user=request.user)
+            seq = serializer.validated_data.get("sequence_number")
+            if seq is None:
+                from django.db.models import Max
+
+                last_seq = (
+                    AssessmentEvent.objects.filter(
+                        user=request.user,
+                        attempt_id=serializer.validated_data.get("attempt_id"),
+                    ).aggregate(max_seq=Max("sequence_number"))["max_seq"]
+                    or 0
+                )
+                seq = last_seq + 1
+            event = serializer.save(user=request.user, sequence_number=seq)
         except IntegrityError:
             return Response(
                 {

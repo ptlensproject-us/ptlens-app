@@ -124,10 +124,16 @@ export function extractApiErrorMessage(err: unknown): string {
       }
       return envelope.message;
     }
-    if (err.response?.status === 429) {
+    if (!err.response) {
+      return "Unable to connect to the server. Check your internet connection and try again.";
+    }
+    if (err.response.status >= 500) {
+      return "Unable to process your request right now. Please try again later.";
+    }
+    if (err.response.status === 429) {
       return "Too many requests. Please wait a moment and try again.";
     }
-    if (err.response?.status === 403) {
+    if (err.response.status === 403) {
       return "You do not have permission to perform this action.";
     }
     if (err.message) {

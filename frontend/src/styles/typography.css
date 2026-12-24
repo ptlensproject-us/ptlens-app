@@ -1,0 +1,94 @@
+/* ==========================================================================
+   PTLens Typography Classes (Inter)
+   ========================================================================== */
+
+.pt-dashboard-title {
+  font-family: var(--pt-font-sans);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: -0.4px;
+  color: var(--pt-text-primary);
+  margin: 0;
+}
+
+.pt-hero-title {
+  font-family: var(--pt-font-sans);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: -0.4px;
+  color: var(--pt-text-primary);
+  margin: 0;
+}
+
+.pt-section-title {
+  font-family: var(--pt-font-sans);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.2px;
+  color: var(--pt-text-primary);
+  margin: 0;
+}
+
+.pt-card-title {
+  font-family: var(--pt-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--pt-text-secondary);
+  margin: 0;
+}
+
+.pt-kpi-number {
+  font-family: var(--pt-font-sans);
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -0.5px;
+  color: var(--pt-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-body {
+  font-family: var(--pt-font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--pt-text-primary);
+}
+
+.pt-nav-text {
+  font-family: var(--pt-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.pt-table-heading {
+  font-family: var(--pt-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  color: var(--pt-text-secondary);
+}
+
+.pt-caption {
+  font-family: var(--pt-font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--pt-text-secondary);
+}
+
+.pt-mono {
+  font-family: var(--pt-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-tabular {
+  font-variant-numeric: tabular-nums;
+}

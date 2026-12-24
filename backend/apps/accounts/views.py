@@ -1,6 +1,8 @@
+import logging
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
+from django.db import IntegrityError
 from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
@@ -39,6 +41,7 @@ from .throttles import (
 )
 
 User = get_user_model()
+logger = logging.getLogger(__name__)
 
 
 class RegisterView(APIView):
@@ -57,9 +60,24 @@ class RegisterView(APIView):
     def post(self, request):
         serializer = RegisterSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
-        user = serializer.save()
+        try:
+            user = serializer.save()
+        except IntegrityError:
+            return Response(
+                {
+                    "error": {
+                        "code": "email_exists",
+                        "message": "An account with this email address already exists. Please sign in or use another email address.",
+                        "details": {"email": ["An account with this email already exists."]},
+                    }
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
-        send_verification_email(user)
+        try:
+            send_verification_email(user)
+        except Exception as exc:
+            logger.warning("Verification email delivery failed for user %s: %s", user.id, exc)
 
         record_audit_event(
             action="USER_REGISTERED",

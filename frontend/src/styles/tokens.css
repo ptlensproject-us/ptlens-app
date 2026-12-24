@@ -1,0 +1,118 @@
+/* ==========================================================================
+   PTLens Centralized Design System Tokens
+   Approved Light Theme: Warm Ivory Canvas, Pure White Cards, Royal Purple
+   Accents, Soft Lavender Navigation, Thin Neutral Borders.
+   ========================================================================== */
+
+:root {
+  /* Brand & Accents */
+  --pt-primary: #6D35C7;
+  --pt-primary-deep: #48218B;
+  --pt-primary-secondary: #A477D8;
+  --pt-primary-soft: #EEE7FF;
+  --pt-primary-light: #F6F1FF;
+  --pt-nav-hover: #F7F3FC;
+
+  /* Surfaces */
+  --pt-background: #FFFCFA;
+  --pt-surface: #FFFFFF;
+  --pt-surface-secondary: #FAF8FC;
+  --pt-surface-hero: #FFF9F2;
+
+  /* Typography Ink */
+  --pt-text-primary: #17152B;
+  --pt-text-secondary: #666477;
+  --pt-text-muted: #9995A7;
+
+  /* Borders */
+  --pt-border: #EAE5EF;
+  --pt-border-focus: #DFD5F2;
+  --pt-border-strong: #D9D1E6;
+
+  /* Semantic Status */
+  --pt-success: #128557;
+  --pt-success-bg: #E7F7EE;
+  --pt-success-text: #0E6B45;
+  --pt-success-border: #CBEBD8;
+
+  --pt-warning: #A0692F;
+  --pt-warning-bg: #FFF3E5;
+  --pt-warning-text: #94520C;
+  --pt-warning-border: #F5DEC0;
+
+  --pt-danger: #C44B65;
+  --pt-danger-bg: #FFF0F3;
+  --pt-danger-text: #A32944;
+  --pt-danger-border: #F4CED7;
+
+  --pt-info: #3A78B9;
+  --pt-info-bg: #EDF5FF;
+  --pt-info-text: #1F5EA1;
+  --pt-info-border: #CBE0FA;
+
+  /* Chart Series */
+  --pt-chart-purple: #8548C9;
+  --pt-chart-orange: #FFA56F;
+  --pt-chart-green: #50B87A;
+  --pt-chart-rose: #E77C9C;
+  --pt-chart-lavender: #B99BE9;
+
+  /* Radii */
+  --pt-radius-sm: 9px;
+  --pt-radius-md: 10px;
+  --pt-radius-tile: 13px;
+  --pt-radius-lg: 14px;
+  --pt-radius-xl: 16px;
+  --pt-radius-pill: 9999px;
+
+  /* Layout Dimensions */
+  --pt-sidebar-width: 276px;
+  --pt-header-height: 70px;
+
+  /* 8px Spacing Scale */
+  --pt-space-1: 4px;
+  --pt-space-2: 8px;
+  --pt-space-3: 12px;
+  --pt-space-4: 16px;
+  --pt-space-grid: 18px;
+  --pt-space-5: 20px;
+  --pt-space-6: 24px;
+  --pt-space-page-x: 30px;
+  --pt-space-8: 32px;
+
+  /* Typography */
+  --pt-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --pt-font-display: var(--pt-font-sans);
+  --pt-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Subtle Ambient Elevation */
+  --pt-shadow-xs: 0 1px 2px rgba(23, 21, 43, 0.04);
+  --pt-shadow-sm: 0 4px 12px rgba(23, 21, 43, 0.06);
+  --pt-shadow-md: 0 10px 28px rgba(23, 21, 43, 0.08);
+  --pt-shadow-dropdown: 0 8px 24px rgba(23, 21, 43, 0.10);
+
+  /* Motion */
+  --pt-ease: ease-out;
+  --pt-ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --pt-duration-fast: 150ms;
+  --pt-duration-base: 200ms;
+
+  /* Compatibility aliases for existing Phase 1/2 components */
+  --pt-bg-canvas: var(--pt-background);
+  --pt-bg-subtle: var(--pt-surface-secondary);
+  --pt-surface-hover: var(--pt-nav-hover);
+  --pt-accent: var(--pt-primary);
+  --pt-accent-hover: var(--pt-primary-deep);
+  --pt-accent-soft: var(--pt-primary-soft);
+  --pt-accent-border: var(--pt-border-focus);
+  --pt-on-accent: #FFFFFF;
+
+  /* Bootstrap variable overrides */
+  --bs-body-bg: var(--pt-background);
+  --bs-body-color: var(--pt-text-primary);
+  --bs-body-font-family: var(--pt-font-sans);
+  --bs-primary: var(--pt-primary);
+  --bs-border-color: var(--pt-border);
+  --bs-link-color: var(--pt-primary);
+  --bs-link-hover-color: var(--pt-primary-deep);
+}

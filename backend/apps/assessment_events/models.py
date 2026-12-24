@@ -12,12 +12,33 @@ class AssessmentEvent(models.Model):
     """
 
     class EventType(models.TextChoices):
+        # Attempt lifecycle
+        ATTEMPT_CREATED = "ATTEMPT_CREATED", "Attempt Created"
+        ATTEMPT_STARTED = "ATTEMPT_STARTED", "Attempt Started"
+        ATTEMPT_RESUMED = "ATTEMPT_RESUMED", "Attempt Resumed"
+        ATTEMPT_SUBMITTED = "ATTEMPT_SUBMITTED", "Attempt Submitted"
+        ATTEMPT_TIMED_OUT = "ATTEMPT_TIMED_OUT", "Attempt Timed Out"
+        # Question interactions
         QUESTION_VIEWED = "QUESTION_VIEWED", "Question Viewed"
         ANSWER_SELECTED = "ANSWER_SELECTED", "Answer Selected"
         ANSWER_CHANGED = "ANSWER_CHANGED", "Answer Changed"
         QUESTION_FLAGGED = "QUESTION_FLAGGED", "Question Flagged"
         QUESTION_UNFLAGGED = "QUESTION_UNFLAGGED", "Question Unflagged"
+        # Navigation
+        QUESTION_NAVIGATED = "QUESTION_NAVIGATED", "Question Navigated"
         QUESTION_REVISITED = "QUESTION_REVISITED", "Question Revisited"
+        # Session activity
+        SESSION_STARTED = "SESSION_STARTED", "Session Started"
+        SESSION_HEARTBEAT = "SESSION_HEARTBEAT", "Session Heartbeat"
+        PAGE_VISIBILITY_CHANGED = "PAGE_VISIBILITY_CHANGED", "Page Visibility Changed"
+        SESSION_INTERRUPTED = "SESSION_INTERRUPTED", "Session Interrupted"
+        SESSION_RECONNECTED = "SESSION_RECONNECTED", "Session Reconnected"
+        # Recovery & autosave
+        AUTOSAVE_REQUESTED = "AUTOSAVE_REQUESTED", "Autosave Requested"
+        AUTOSAVE_CONFIRMED = "AUTOSAVE_CONFIRMED", "Autosave Confirmed"
+        AUTOSAVE_FAILED = "AUTOSAVE_FAILED", "Autosave Failed"
+        SYNC_STARTED = "SYNC_STARTED", "Sync Started"
+        SYNC_COMPLETED = "SYNC_COMPLETED", "Sync Completed"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(

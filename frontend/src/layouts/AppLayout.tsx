@@ -1,34 +1,66 @@
 import { useState } from "react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import {
-  Activity,
-  LayoutGrid,
-  LogOut,
-  Menu,
-  ShieldCheck,
-  UserCircle2,
-  X,
-} from "lucide-react";
-import { useAuth } from "../app/AuthContext";
-import { useToast } from "../app/ToastContext";
-import { PTLensLogo } from "../components/PTLensLogo";
+import { Outlet, useLocation } from "react-router-dom";
+import { AdminHeader } from "../components/navigation/AdminHeader";
+import { AdminSidebar } from "../components/navigation/AdminSidebar";
+
+function resolveHeaderTitle(pathname: string): string {
+  if (pathname.startsWith("/app/reports")) return "Diagnostic Reports";
+  if (pathname.startsWith("/app/products-access")) return "My Products & Access";
+  if (pathname.startsWith("/app/payments")) return "Payment History";
+  if (pathname.startsWith("/app/notifications")) return "Notifications";
+  if (pathname.startsWith("/app/history")) return "Attempt History";
+  if (pathname.startsWith("/app/support/dashboard")) return "Support Dashboard";
+  if (pathname.startsWith("/app/support/candidates/")) return "Candidate Support Profile";
+  if (pathname.startsWith("/app/support/candidates")) return "Candidate Search";
+  if (pathname.startsWith("/app/support/payments")) return "Payment & Access";
+  if (pathname.startsWith("/app/support/attempts/")) return "Attempt Diagnostic";
+  if (pathname.startsWith("/app/support/attempts")) return "Assessment Attempts";
+  if (pathname.startsWith("/app/support/activity")) return "Activity & Events";
+  if (pathname.startsWith("/app/support/requests")) return "Support Requests";
+  if (pathname.startsWith("/app/support/profile")) return "My Profile";
+  if (pathname.startsWith("/app/reviewer/dashboard")) return "Reviewer Dashboard";
+  if (pathname.startsWith("/app/reviewer/pending-reviews")) return "Pending Reviews";
+  if (pathname.startsWith("/app/reviewer/reviews/")) return "Question Review";
+  if (pathname.startsWith("/app/reviewer/my-reviews")) return "My Reviews";
+  if (pathname.startsWith("/app/reviewer/history")) return "Review History";
+  if (pathname.startsWith("/app/reviewer/queue")) return "Review Queue";
+  if (pathname.startsWith("/app/reviewer/profile")) return "My Profile";
+  if (pathname.startsWith("/app/admin/dashboard")) return "Admin Dashboard";
+  if (pathname.startsWith("/app/editor/dashboard")) return "Content Editor Dashboard";
+  if (pathname.startsWith("/app/editor/questions/create")) return "Create Question";
+  if (pathname.startsWith("/app/editor/questions/")) return "Question Editor";
+  if (pathname.startsWith("/app/editor/questions")) return "Question Bank";
+  if (pathname.startsWith("/app/editor/drafts")) return "My Drafts";
+  if (pathname.startsWith("/app/editor/submissions")) return "Submitted for Review";
+  if (pathname.startsWith("/app/editor/import")) return "Bulk Import";
+  if (pathname.startsWith("/app/editor/exports")) return "Exports";
+  if (pathname.startsWith("/app/editor/taxonomy")) return "Taxonomy & Tags";
+  if (pathname.startsWith("/app/editor/assessments")) return "Assessments";
+  if (pathname.startsWith("/app/editor/profile")) return "My Profile";
+  if (pathname.startsWith("/app/admin/team-management")) return "Team & Role Management";
+  if (pathname.startsWith("/app/questions")) return "Question Bank";
+  if (pathname.startsWith("/app/taxonomy")) return "Taxonomy & Tags";
+  if (pathname.startsWith("/app/assessments")) return "Assessments";
+  if (pathname.startsWith("/app/attempts")) return "Attempts";
+  if (pathname.startsWith("/app/results")) return "Results & Reports";
+  if (pathname.startsWith("/app/audit-logs")) return "Audit Logs";
+  if (pathname.startsWith("/app/onboarding-consent")) return "Onboarding & Consent";
+  if (pathname.startsWith("/app/products")) return "Products & Access";
+  if (pathname.startsWith("/app/transactions")) return "Transactions";
+  if (pathname.startsWith("/app/entitlements")) return "Entitlements";
+  if (pathname.startsWith("/app/data-exports")) return "Data & Exports";
+  if (pathname.startsWith("/app/support")) return "Support Center";
+  if (pathname.startsWith("/app/settings")) return "Settings";
+  if (pathname.startsWith("/app/admin")) return "Candidates";
+  if (pathname.startsWith("/app/profile")) return "Account Profile";
+  if (pathname.startsWith("/app/events")) return "Event Capture";
+  return "Overview";
+}
 
 export function AppLayout() {
-  const { user, hasRole, logout } = useAuth();
-  const { showToast } = useToast();
-  const navigate = useNavigate();
   const [drawerOpen, setDrawerOpen] = useState(false);
-
-  const canAccessAdmin = hasRole("ADMINISTRATOR", "SUPPORT");
-  const primaryRole = user?.roles?.[0] || "CANDIDATE";
-
-  async function handleSignOut() {
-    await logout();
-    showToast("Signed out of PTLens.", "info");
-    navigate("/login", { replace: true });
-  }
-
-  const roleLabel = primaryRole.replace(/_/g, " ");
+  const { pathname } = useLocation();
+  const title = resolveHeaderTitle(pathname);
 
   return (
     <div className="pt-app-shell">
@@ -40,122 +72,10 @@ export function AppLayout() {
         />
       )}
 
-      <aside className={`pt-sidebar ${drawerOpen ? "open" : ""}`} aria-label="Main navigation">
-        <div>
-          <div className="d-flex align-items-center justify-content-between px-2 mb-3">
-            <PTLensLogo />
-            <button
-              type="button"
-              className="btn btn-sm d-lg-none p-1 border-0"
-              onClick={() => setDrawerOpen(false)}
-              aria-label="Close navigation menu"
-            >
-              <X size={18} strokeWidth={1.75} aria-hidden="true" />
-            </button>
-          </div>
+      <AdminSidebar open={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
-          <div className="pt-nav-section-label">Workspace</div>
-          <nav aria-label="Workspace navigation">
-            <NavLink
-              to="/app"
-              end
-              className={({ isActive }) => `pt-nav-link ${isActive ? "active" : ""}`}
-              onClick={() => setDrawerOpen(false)}
-            >
-              <LayoutGrid size={16} strokeWidth={1.75} aria-hidden="true" />
-              <span>Overview</span>
-            </NavLink>
-
-            <NavLink
-              to="/app/events"
-              className={({ isActive }) => `pt-nav-link ${isActive ? "active" : ""}`}
-              onClick={() => setDrawerOpen(false)}
-            >
-              <Activity size={16} strokeWidth={1.75} aria-hidden="true" />
-              <span>Event capture</span>
-            </NavLink>
-
-            <NavLink
-              to="/app/profile"
-              className={({ isActive }) => `pt-nav-link ${isActive ? "active" : ""}`}
-              onClick={() => setDrawerOpen(false)}
-            >
-              <UserCircle2 size={16} strokeWidth={1.75} aria-hidden="true" />
-              <span>Profile</span>
-            </NavLink>
-          </nav>
-
-          {canAccessAdmin && (
-            <>
-              <div className="pt-nav-section-label">Access control</div>
-              <nav aria-label="Administration navigation">
-                <NavLink
-                  to="/app/admin"
-                  className={({ isActive }) => `pt-nav-link ${isActive ? "active" : ""}`}
-                  onClick={() => setDrawerOpen(false)}
-                >
-                  <ShieldCheck size={16} strokeWidth={1.75} aria-hidden="true" />
-                  <span>Administration</span>
-                </NavLink>
-              </nav>
-            </>
-          )}
-        </div>
-
-        <div style={{ borderTop: "1px solid var(--pt-border)", paddingTop: 12 }}>
-          <div className="px-2 mb-2">
-            <div
-              style={{
-                fontSize: 13,
-                fontWeight: 500,
-                color: "var(--pt-text-primary)",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {user?.profile?.display_name || user?.email}
-            </div>
-            <div style={{ fontSize: 12, color: "var(--pt-text-muted)", textTransform: "capitalize" }}>
-              {roleLabel.toLowerCase()}
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={handleSignOut}
-            className="pt-nav-link w-100 text-start"
-            style={{ background: "transparent", border: "1px solid transparent" }}
-          >
-            <LogOut size={16} strokeWidth={1.75} aria-hidden="true" />
-            <span>Sign out</span>
-          </button>
-        </div>
-      </aside>
-
-      <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-        <header className="pt-topbar">
-          <div className="d-flex align-items-center gap-2">
-            <button
-              type="button"
-              className="pt-btn pt-btn-ghost pt-btn-sm d-lg-none"
-              style={{ padding: "0 8px", minHeight: 36 }}
-              onClick={() => setDrawerOpen(true)}
-              aria-label="Open navigation menu"
-            >
-              <Menu size={18} strokeWidth={1.75} aria-hidden="true" />
-            </button>
-            <span style={{ fontSize: 13, color: "var(--pt-text-muted)" }}>
-              Phase 1 foundation
-            </span>
-          </div>
-
-          <div className="d-flex align-items-center gap-2">
-            <span className="pt-pill pt-pill-accent" style={{ textTransform: "capitalize" }}>
-              {roleLabel.toLowerCase()}
-            </span>
-          </div>
-        </header>
-
+      <div className="pt-main-column">
+        <AdminHeader title={title} onOpenSidebar={() => setDrawerOpen(true)} />
         <main className="pt-content pt-fade-in">
           <Outlet />
         </main>
@@ -163,3 +83,5 @@ export function AppLayout() {
     </div>
   );
 }
+
+export { AppLayout as AdminLayout };

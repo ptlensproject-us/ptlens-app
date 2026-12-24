@@ -9,7 +9,7 @@ class AssessmentEventCreateSerializer(serializers.ModelSerializer):
     attempt_id = serializers.UUIDField(required=False, allow_null=True)
     question_id = serializers.UUIDField(required=False, allow_null=True)
     payload = serializers.JSONField(required=False, default=dict)
-    sequence_number = serializers.IntegerField(min_value=1)
+    sequence_number = serializers.IntegerField(min_value=1, required=False)
 
     class Meta:
         model = AssessmentEvent

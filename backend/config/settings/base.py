@@ -3,12 +3,15 @@ from datetime import timedelta
 from pathlib import Path
 import os
 
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 PROJECT_ROOT = BASE_DIR.parent
 
-load_dotenv(PROJECT_ROOT / ".env")
+# override=False ensures container/CI environment variables always take precedence
+# over the local root `.env` file (e.g. POSTGRES_HOST=db inside Docker).
+load_dotenv(PROJECT_ROOT / ".env", override=False)
 
 
 def env_bool(key: str, default: bool = False) -> bool:
@@ -50,6 +53,13 @@ LOCAL_APPS = [
     "apps.candidates",
     "apps.audit",
     "apps.assessment_events",
+    "apps.taxonomy",
+    "apps.questions",
+    "apps.assessments",
+    "apps.notifications",
+    "apps.attempts",
+    "apps.scoring",
+    "apps.commerce",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -90,13 +100,25 @@ WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
 # Database (PostgreSQL primary)
+POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD")
+_USING_SQLITE_TESTS = os.getenv("USE_SQLITE_FOR_TESTS", "false").strip().lower() == "true"
+if not _USING_SQLITE_TESTS and (
+    not POSTGRES_PASSWORD
+    or not POSTGRES_PASSWORD.strip()
+    or POSTGRES_PASSWORD.strip() == "YOUR_ACTUAL_POSTGRES_PASSWORD"
+):
+    raise ImproperlyConfigured(
+        "POSTGRES_PASSWORD is not configured. Set your actual PostgreSQL password "
+        "in the project root `.env` file (or environment variables) before running Django."
+    )
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": os.getenv("POSTGRES_DB", "ptlens_dev"),
-        "USER": os.getenv("POSTGRES_USER", "ptlens_user"),
-        "PASSWORD": os.getenv("POSTGRES_PASSWORD", ""),
-        "HOST": os.getenv("POSTGRES_HOST", "db"),
+        "USER": os.getenv("POSTGRES_USER", "postgres"),
+        "PASSWORD": POSTGRES_PASSWORD,
+        "HOST": os.getenv("POSTGRES_HOST", "localhost"),
         "PORT": os.getenv("POSTGRES_PORT", "5432"),
         "CONN_MAX_AGE": int(os.getenv("DB_CONN_MAX_AGE", "60")),
     }
@@ -124,6 +146,10 @@ CELERY_BEAT_SCHEDULE = {
     "ptlens-heartbeat": {
         "task": "apps.common.tasks.heartbeat_task",
         "schedule": 300.0,
+    },
+    "ptlens-finalize-expired-attempts": {
+        "task": "apps.attempts.tasks.finalize_expired_attempts_task",
+        "schedule": 60.0,
     },
 }
 

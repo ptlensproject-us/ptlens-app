@@ -41,7 +41,18 @@ class UserManager(BaseUserManager):
             raise ValueError("Superuser must have is_staff=True.")
         if extra_fields.get("is_superuser") is not True:
             raise ValueError("Superuser must have is_superuser=True.")
-        return self.create_user(email, password, **extra_fields)
+        user = self.create_user(email, password, **extra_fields)
+        # Assign ADMINISTRATOR RBAC role if roles are already seeded
+        try:
+            from apps.roles.constants import ROLE_ADMINISTRATOR
+            from apps.roles.models import Role, UserRole
+
+            admin_role = Role.objects.filter(code=ROLE_ADMINISTRATOR).first()
+            if admin_role:
+                UserRole.objects.get_or_create(user=user, role=admin_role)
+        except Exception:
+            pass
+        return user
 
 
 class User(AbstractBaseUser, PermissionsMixin, TimeStampedUUIDModel):

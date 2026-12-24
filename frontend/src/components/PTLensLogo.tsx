@@ -1,36 +1,58 @@
-export function PTLensLogo({ compact = false }: { compact?: boolean }) {
+export function PTLensLogo({
+  compact = false,
+  showSubtitle = false,
+}: {
+  compact?: boolean;
+  showSubtitle?: boolean;
+}) {
   return (
-    <span className="d-inline-flex align-items-center gap-2" style={{ textDecoration: "none" }}>
+    <span className="d-inline-flex align-items-center gap-2" style={{ textDecoration: "none", gap: 12 }}>
       <svg
-        width="26"
-        height="26"
-        viewBox="0 0 26 26"
+        width="36"
+        height="36"
+        viewBox="0 0 36 36"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
+        style={{ flexShrink: 0 }}
       >
-        <rect
-          x="1"
-          y="1"
-          width="24"
-          height="24"
-          rx="6"
-          fill="#0369A1"
+        <rect width="36" height="36" rx="10" fill="#EEE7FF" />
+        <path
+          d="M12 26V10H19.5C22.8137 10 25.5 12.6863 25.5 16C25.5 19.3137 22.8137 22 19.5 22H15.5V26H12Z"
+          fill="#6D35C7"
         />
-        <circle cx="13" cy="13" r="6" stroke="#FFFFFF" strokeWidth="1.75" />
-        <circle cx="13" cy="13" r="2" fill="#FFFFFF" />
+        <circle cx="20" cy="16" r="2.75" fill="#FFA56F" />
       </svg>
       {!compact && (
-        <span
-          style={{
-            fontFamily: "var(--pt-font-display)",
-            fontSize: 18,
-            fontWeight: 600,
-            color: "var(--pt-text-primary)",
-            letterSpacing: "-0.025em",
-          }}
-        >
-          PTLens
+        <span className="d-flex flex-column" style={{ minWidth: 0 }}>
+          <span
+            style={{
+              fontFamily: "var(--pt-font-sans)",
+              fontSize: 19,
+              fontWeight: 700,
+              lineHeight: "22px",
+              color: "var(--pt-text-primary)",
+              letterSpacing: "-0.3px",
+            }}
+          >
+            PTLens
+          </span>
+          {showSubtitle && (
+            <span
+              style={{
+                fontFamily: "var(--pt-font-sans)",
+                fontSize: 11,
+                fontWeight: 400,
+                lineHeight: "14px",
+                color: "var(--pt-text-secondary)",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              Assessment &amp; Diagnostic Platform
+            </span>
+          )}
         </span>
       )}
     </span>

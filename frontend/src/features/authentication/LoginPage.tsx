@@ -9,6 +9,7 @@ import { useToast } from "../../app/ToastContext";
 import { PasswordField, TextField } from "../../components/FormFields";
 import { AuthLayout } from "../../layouts/AuthLayout";
 import { extractApiErrorMessage } from "../../services/api";
+import { getDefaultDashboardForRoles, isRouteAllowedForRole, resolvePrimaryRole } from "../../utils/roleRouting";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Enter a valid email address."),
@@ -18,14 +19,14 @@ const loginSchema = z.object({
 type LoginFormValues = z.infer<typeof loginSchema>;
 
 export function LoginPage() {
-  const { login } = useAuth();
+  const { login, logout } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
   const errorSummaryRef = useRef<HTMLDivElement>(null);
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const from = (location.state as { from?: string } | null)?.from || "/app";
+  const requestedFrom = (location.state as { from?: string } | null)?.from;
 
   const {
     register,
@@ -39,9 +40,25 @@ export function LoginPage() {
   async function onSubmit(values: LoginFormValues) {
     setServerError(null);
     try {
-      await login(values.email, values.password);
+      const authenticatedUser = await login(values.email, values.password);
+      const roleDestination = getDefaultDashboardForRoles(authenticatedUser.roles);
+      if (!roleDestination) {
+        await logout();
+        setServerError(
+          "Your account does not have a valid application role assigned. Contact an administrator."
+        );
+        errorSummaryRef.current?.focus();
+        return;
+      }
+      const primaryRole = resolvePrimaryRole(authenticatedUser.roles);
       showToast("Signed in successfully.", "success");
-      navigate(from, { replace: true });
+      const safeRequested =
+        requestedFrom &&
+        requestedFrom !== "/app" &&
+        isRouteAllowedForRole(requestedFrom, primaryRole)
+          ? requestedFrom
+          : null;
+      navigate(safeRequested || roleDestination, { replace: true });
     } catch (err) {
       setServerError(extractApiErrorMessage(err));
       errorSummaryRef.current?.focus();
@@ -49,11 +66,11 @@ export function LoginPage() {
   }
 
   return (
-    <AuthLayout>
-      <div className="mb-4">
-        <h2 style={{ fontSize: 24, marginBottom: 6 }}>Sign in</h2>
+    <AuthLayout maxWidth={440}>
+      <div className="mb-4 text-center">
+        <h2 style={{ fontSize: 24, fontWeight: 600, marginBottom: 6 }}>Welcome back</h2>
         <p style={{ fontSize: 14, color: "var(--pt-text-secondary)", marginBottom: 0 }}>
-          Enter your email and password to access your PTLens workspace.
+          Sign in to your account to continue.
         </p>
       </div>
 
@@ -115,7 +132,7 @@ export function LoginPage() {
       >
         New to PTLens?{" "}
         <Link to="/register" style={{ fontWeight: 500, textDecoration: "none" }}>
-          Create candidate account
+          Create an account
         </Link>
       </div>
     </AuthLayout>

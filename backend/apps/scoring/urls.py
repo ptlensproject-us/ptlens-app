@@ -1,0 +1,67 @@
+from django.urls import path
+from .views import (
+    AdminAttemptAnalyticsView,
+    AdminAttemptDiagnosticsDetailView,
+    AdminAttemptDiagnosticsProcessView,
+    AdminAttemptDimensionsView,
+    AdminAttemptFeaturesView,
+    AdminAttemptRecalculateView,
+    AdminAttemptScoringDetailView,
+    AdminDiagnosticConfigsView,
+    AdminScoringListView,
+    CandidateAttemptResultsView,
+)
+
+urlpatterns = [
+    path("admin/scoring/", AdminScoringListView.as_view(), name="admin-scoring-list"),
+    path(
+        "admin/scoring/attempts/<uuid:attempt_id>/",
+        AdminAttemptScoringDetailView.as_view(),
+        name="admin-scoring-attempt-detail",
+    ),
+    path(
+        "admin/scoring/attempts/<uuid:attempt_id>/recalculate/",
+        AdminAttemptRecalculateView.as_view(),
+        name="admin-scoring-recalculate",
+    ),
+    path(
+        "admin/analytics/attempts/<uuid:attempt_id>/",
+        AdminAttemptAnalyticsView.as_view(),
+        name="admin-analytics-attempt",
+    ),
+    path(
+        "admin/analytics/attempts/<uuid:attempt_id>/dimensions/",
+        AdminAttemptDimensionsView.as_view(),
+        name="admin-analytics-dimensions",
+    ),
+    path(
+        "admin/analytics/attempts/<uuid:attempt_id>/features/",
+        AdminAttemptFeaturesView.as_view(),
+        name="admin-analytics-features",
+    ),
+    path(
+        "admin/diagnostics/configurations/",
+        AdminDiagnosticConfigsView.as_view(),
+        name="admin-diagnostics-configs",
+    ),
+    path(
+        "admin/diagnostics/attempts/<uuid:attempt_id>/",
+        AdminAttemptDiagnosticsDetailView.as_view(),
+        name="admin-diagnostics-attempt",
+    ),
+    path(
+        "admin/diagnostics/attempts/<uuid:attempt_id>/process/",
+        AdminAttemptDiagnosticsProcessView.as_view(),
+        name="admin-diagnostics-process",
+    ),
+    path(
+        "candidate/attempts/<uuid:attempt_id>/results/",
+        CandidateAttemptResultsView.as_view(),
+        name="candidate-attempt-results",
+    ),
+    path(
+        "candidate/attempts/<uuid:attempt_id>/report-data/",
+        CandidateAttemptResultsView.as_view(),
+        name="candidate-attempt-report-data",
+    ),
+]
